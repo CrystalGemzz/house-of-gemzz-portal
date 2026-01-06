@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritual Runway — House of Gemzz</title>
+
+<style>
+body{
+  margin:0;
+  background:#07070a;
+  color:#e7e3d9;
+  font-family: 'Didot', serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.container{
+  width:95%;
+  max-width:500px;
+  text-align:center;
+}
+
+.hidden{ display:none; }
+
+.runway{
+  height:280px;
+  background:linear-gradient(#000, #111 60%, #000);
+  border-radius:18px;
+  box-shadow:0 0 40px #000 inset;
+  margin-bottom:24px;
+  position:relative;
+}
+
+.light-on{
+  box-shadow:0 0 120px rgba(255,255,255,.15) inset;
+}
+
+.altar{
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.candle{
+  width:60px;
+  margin:auto;
+}
+
+button{
+  background:#c2a778;
+  border:none;
+  padding:12px 20px;
+  border-radius:40px;
+  color:#111;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+input{
+  width:90%;
+  margin-top:10px;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>RITUAL RUNWAY</h2>
+
+  <div id="runway" class="runway">
+      <div id="altar" class="altar hidden">
+          <img id="candle" class="candle" src="https://i.imgur.com/1JQG8hS.png">
+      </div>
+  </div>
+
+  <!-- STEP 1: WRITE INTENTION -->
+  <div id="step1">
+      <p>Write your intention.</p>
+      <input id="intention" placeholder="Type it quietly...">
+      <button onclick="lightsOn()">Next</button>
+  </div>
+
+  <!-- STEP 2: LIGHT CANDLE -->
+  <div id="step2" class="hidden">
+      <p>When you're ready — light the flame.</p>
+      <button onclick="lightCandle()">Light Candle</button>
+  </div>
+
+  <!-- STEP 3: GIFT -->
+  <div id="step3" class="hidden">
+      <p>✨ The universe heard you.</p>
+      <button onclick="showEmail()">Claim Gift</button>
+  </div>
+
+  <!-- STEP 4: EMAIL -->
+  <div id="step4" class="hidden">
+      <p>Receive your ritual gift.</p>
+      <input placeholder="Email address">
+      <button>Download</button>
+  </div>
+
+</div>
+
+<script>
+function lightsOn(){
+  document.getElementById("runway").classList.add("light-on");
+  document.getElementById("altar").classList.remove("hidden");
+  document.getElementById("step1").classList.add("hidden");
+  document.getElementById("step2").classList.remove("hidden");
+}
+
+function lightCandle(){
+  document.getElementById("candle").src="https://i.imgur.com/U1rSgkz.png";
+  document.getElementById("step2").classList.add("hidden");
+  document.getElementById("step3").classList.remove("hidden");
+}
+
+function showEmail(){
+  document.getElementById("step3").classList.add("hidden");
+  document.getElementById("step4").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
